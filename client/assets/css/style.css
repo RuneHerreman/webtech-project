@@ -33,10 +33,10 @@ nav img {
 }
 
 h1{
-    font-size: 5rem;
+    font-size: 4.5rem;
     font-weight: bold;
     color: white;
-    padding: 5rem 10rem 1rem;
+    padding: 8rem 12rem 1rem;
     text-shadow: 0 0.1rem 0.5rem rgba(0, 0, 0, 0.35);
 }
 
@@ -48,17 +48,23 @@ nav ul {
     font-size: 1.5rem;
     font-weight: bold;
     color: white;
-    text-shadow: 0 0.1rem 0.5rem rgba(0, 0, 0, 0.35);
+    text-shadow: 0 0.1rem 0.5rem rgba(0, 0, 0, 0.24);
 }
 
 header p {
     font-size: 1.25rem;
     color: white;
-    padding: 0 10rem;
+    padding: 0 12rem;
     text-shadow: 0 0.1rem 0.5rem rgba(0, 0, 0, 0.35);
     margin-bottom: 0.25rem;
 }
 
 .read-more{
     text-decoration: underline;
+}
+
+.wrapper{
+    padding-top: 2rem;
+    width: 70%;
+    margin: 0 auto;
 }
