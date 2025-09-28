@@ -1,0 +1,64 @@
+body {
+    font-family: Calibri, Helvetica, sans-serif;
+    font-size: 1rem;
+    color: #000;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img{
+    height: 100%;
+
+}
+
+header {
+    height: 100vh;
+    background: url("../images/HOCA_Lab.jpg") no-repeat center;
+    background-size: cover;
+
+}
+
+nav {
+    height: 5rem;
+    padding: 0.75rem 5rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+nav img {
+    filter: drop-shadow(0 0.1rem 0.1rem rgba(0, 0, 0, 0.4));
+}
+
+h1{
+    font-size: 5rem;
+    font-weight: bold;
+    color: white;
+    padding: 5rem 10rem 1rem;
+    text-shadow: 0 0.1rem 0.5rem rgba(0, 0, 0, 0.35);
+}
+
+nav ul {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    height: 100%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0.1rem 0.5rem rgba(0, 0, 0, 0.35);
+}
+
+header p {
+    font-size: 1.25rem;
+    color: white;
+    padding: 0 10rem;
+    text-shadow: 0 0.1rem 0.5rem rgba(0, 0, 0, 0.35);
+    margin-bottom: 0.25rem;
+}
+
+.read-more{
+    text-decoration: underline;
+}
