@@ -58,6 +58,34 @@ export function getSurvivorCountByClass() {
 
 }
 
-export function getSurvivorCountByAge() {
+export function getSurvivorPercentageByAge() {
+  let result = {};
 
+  TITANIC_DATA.forEach(passenger => {
+    const ageClass = getAgeClass(passenger.Age);
+    if (ageClass) {
+      if (!result[ageClass]) {
+        result[ageClass] = {survived: 0, total: 0};
+      }
+      result[ageClass].total += 1;
+      if (passenger.Survived === 1) {
+        result[ageClass].survived += 1;
+      }
+    }
+  });
+
+  console.log(result)
+
+  return getSurvivalPercentages(result);
+}
+
+function getAgeClass(age) {
+  if (age < 0) return null;
+  if (age <= 11) return "00-11";
+  if (age <= 18) return "12-18";
+  if (age <= 30) return "19-30";
+  if (age <= 45) return "31-45";
+  if (age <= 60) return "46-60";
+  if (age <= 75) return "61-75";
+  return "76+";
 }

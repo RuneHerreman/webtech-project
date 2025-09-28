@@ -4,6 +4,7 @@ import {getAverageFarePerClass} from "./datafetcher.js";
 function init() {
   barChart();
   barChart2();
+  lineChart();
 }
 
 function barChart() {
@@ -24,7 +25,7 @@ function barChart() {
       plugins: {
         title: {
           display: true,
-          text: "Titanic Survivability Prediction",
+          text: "Titanic Survival Rate by Embarkation Point",
           font: {size: 24}
         },
         legend: {
@@ -42,8 +43,13 @@ function barChart() {
         y: {
           title: {
             display: true,
-            text: "Survivability (%)",
+            text: "Survival Rate (%)",
             font: {weight: 'bold', size: 18}
+          },
+          ticks: {
+            callback: function(value) {
+              return value + '%';
+            }
           },
           max: 100
         }
@@ -93,6 +99,62 @@ function barChart2() {
             display: true,
             text: "Average Price",
             font: {weight: 'bold', size: 18}
+          },
+          max: 100
+        }
+      }
+    }
+  }
+  new Chart(ctx, configuration);
+}
+
+
+function lineChart() {
+  const data = Datafetcher.getSurvivorPercentageByAge();
+  const ctx = document.querySelector('#line-chart').getContext('2d'); /* Get the canvas element and get its context */
+  const configuration = {
+    type: 'line',
+    data: {
+      labels: Object.keys(data).sort(),
+      datasets: [
+        {
+          data: Object.values(data),
+          borderColor: '#00549d',
+          backgroundColor: '#00549d',
+          fill: false,
+          tension: 0.1
+        }
+      ]
+    },
+    options: {
+      plugins: {
+        title: {
+          display: true,
+          text: "Survival Rate by Age Group",
+          font: {size: 24}
+        },
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: "Age Group",
+            font: {weight: 'bold', size: 18}
+          }
+        },
+        y: {
+          title: {
+            display: true,
+            text: "Survival Rate (%)",
+            font: {weight: 'bold', size: 18}
+          },
+          ticks: {
+            callback: function(value) {
+              return value + '%';
+            }
           },
           max: 100
         }
