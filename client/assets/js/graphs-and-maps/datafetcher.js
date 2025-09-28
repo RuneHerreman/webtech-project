@@ -35,3 +35,29 @@ function getSurvivalPercentages(data) {
 
   return result;
 }
+
+export function getAverageFarePerClass() {
+  let result = {};
+
+  TITANIC_DATA.forEach(passenger => {
+    if (!result[passenger.Pclass]) {
+      result[passenger.Pclass] = { totalFare: 0, count: 0 };
+    }
+    result[passenger.Pclass].totalFare += passenger.Fare;
+    result[passenger.Pclass].count += 1;
+  })
+
+  Object.keys(result).forEach(key => {
+    result[key] = (result[key].totalFare / result[key].count).toFixed(2);
+  });
+
+  return result;
+}
+
+export function getSurvivorCountByClass() {
+
+}
+
+export function getSurvivorCountByAge() {
+
+}

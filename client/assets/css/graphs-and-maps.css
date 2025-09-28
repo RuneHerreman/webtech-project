@@ -6,3 +6,12 @@ nav ul {
     color: black;
     text-shadow: none;
 }
+
+canvas {
+    margin-bottom: 5rem;
+    border-radius: 2rem;
+    padding: 2rem;
+    border: 1px solid black;
+    width: 45%;
+    max-width: 100%;
+}
