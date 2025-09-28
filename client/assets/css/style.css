@@ -70,10 +70,7 @@ header p {
 
 .wrapper{
     padding-top: 2rem;
-    width: 70%;
+    width: 50%;
     margin: 0 auto;
 
-    display: flex;
-    gap: 2rem;
-    justify-content: center;
 }
