@@ -14,8 +14,13 @@ img{
 
 }
 
+nav ul li, nav ul li a {
+    white-space: nowrap;
+}
+
+
 header {
-    height: 100vh;
+    height: 95vh;
     background: url("../images/HOCA_Lab.jpg") no-repeat center;
     background-size: cover;
 
@@ -67,4 +72,8 @@ header p {
     padding-top: 2rem;
     width: 70%;
     margin: 0 auto;
+
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
 }
