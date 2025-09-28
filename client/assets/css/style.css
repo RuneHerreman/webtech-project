@@ -27,7 +27,7 @@ header {
 }
 
 nav {
-    height: 5rem;
+    height: 3.5rem;
     padding: 0.75rem 5rem;
     display: flex;
     justify-content: space-between;
@@ -50,7 +50,7 @@ nav ul {
     gap: 1.25rem;
     align-items: center;
     height: 100%;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     font-weight: bold;
     color: white;
     text-shadow: 0 0.1rem 0.5rem rgba(0, 0, 0, 0.24);

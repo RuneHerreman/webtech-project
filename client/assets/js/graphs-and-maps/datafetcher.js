@@ -74,7 +74,6 @@ export function getSurvivorPercentageByAge() {
     }
   });
 
-  console.log(result)
 
   return getSurvivalPercentages(result);
 }
@@ -88,4 +87,18 @@ function getAgeClass(age) {
   if (age <= 60) return "46-60";
   if (age <= 75) return "61-75";
   return "76+";
+}
+
+export function getEmbarkmationLocations() {
+  let result = [];
+
+  TITANIC_DATA.forEach(passenger => {
+    const lat = passenger.Latitude;
+    const long = passenger.Longitude;
+    if (!result.includes([lat, long])) {
+      result.push([lat, long]);
+    }
+  });
+
+  return result;
 }

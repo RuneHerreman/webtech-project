@@ -1,10 +1,10 @@
 import * as Datafetcher from "./datafetcher.js"
-import {getAverageFarePerClass} from "./datafetcher.js";
 
 function init() {
   barChart();
   barChart2();
   lineChart();
+  embarkationPointMap();
 }
 
 function barChart() {
@@ -61,7 +61,6 @@ function barChart() {
 
 function barChart2() {
   const data = Datafetcher.getAverageFarePerClass();
-  console.log(data)
   const ctx = document.querySelector('#bar-chart2').getContext('2d'); /* Get the canvas element and get its context */
   const configuration = {
     type: 'bar',
@@ -162,6 +161,27 @@ function lineChart() {
     }
   }
   new Chart(ctx, configuration);
+}
+
+function embarkationPointMap() {
+  const data = Datafetcher.getEmbarkmationLocations();
+  console.log(data);
+  const map = L.map('titanic-map').setView([50.85045, 4.34878], 10);
+  const icon = L.icon({
+    iconUrl: 'assets/images/marker.png',
+    iconSize: [20, 30],
+    iconAnchor: [10, 30]
+  });
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+
+  const markers = data.map(coordinate => L.marker(coordinate, { icon }));
+  const markersGroup = L.featureGroup(markers).addTo(map);
+
+  const bounds = markersGroup.getBounds();
+  map.fitBounds(bounds);
 }
 
 init();
