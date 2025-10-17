@@ -1,0 +1,13 @@
+header {
+    height: 95vh;
+    background: url("../images/HOCA_Lab.jpg") no-repeat center;
+    background-size: cover;
+}
+
+nav li::after {
+    border-bottom-color: white;
+}
+
+.read-more{
+    text-decoration: underline;
+}

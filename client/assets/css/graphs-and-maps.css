@@ -7,20 +7,24 @@ nav ul {
     text-shadow: none;
 }
 
-canvas {
-    margin-bottom: 5rem;
-    border-radius: 2rem;
-    padding: 2rem;
-    border: 1px solid black;
-    width: 45%;
-    max-width: 100%;
-    height: 12.5rem;}
+.wrapper{
+    margin: 0 auto;
+    width: 80%;
+
+    display: grid;
+    grid-template-columns: repeat(2, 40rem);
+    grid-template-rows: repeat(3, 30rem);
+    gap: 2rem;
+}
+
+.container {
+    display: flex;
+    max-height: 100%;
+    align-items: center;
+    justify-content: center;
+}
 
 .map {
-    margin-bottom: 5rem;
-    border-radius: 2rem;
-    padding: 2rem;
-    border: 1px solid black;
-    height: 12.5rem;
-    max-width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
 }
