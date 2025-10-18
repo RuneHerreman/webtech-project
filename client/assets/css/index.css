@@ -36,7 +36,7 @@ header p {
     margin-bottom: 0.25rem;
 }
 
-nav ul{
+nav li{
     color: white;
     text-shadow: 0 0 0.3rem var(--text-shadow-color);
 }

@@ -8,6 +8,7 @@ form {
 }
 
 form label {
+    font-size: 0.9rem;
     margin-bottom: 0.3rem;
     font-weight: bold;
 }
@@ -86,4 +87,15 @@ form button:hover {
 form span {
     color: red;
     font-size: 75%;
+}
+
+#errors li{
+    color: red;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    list-style: disc;
+}
+
+#errors{
+    margin-bottom: 1rem;
 }
