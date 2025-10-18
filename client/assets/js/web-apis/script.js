@@ -9,14 +9,20 @@ const coordinates = {
 
 
 function init() {
+  document.querySelector("form button[type='submit']").disabled = true;
   if ("geolocation" in navigator) {
     navigator.geolocation.getCurrentPosition(getCoordinates);
   }
+  document.querySelector("form button[type='reset']").addEventListener("click", (e) => {
+    document.querySelector("#info").innerHTML = "";
+    document.querySelector("#errors ul").innerHTML = "";
+  });
   document.querySelector("form").addEventListener("submit", processForm)
 }
 
 function getCoordinates(position){
   locationPermission = true;
+  document.querySelector("form button[type='submit']").disabled = false;
   coordinates.latitude = position.coords.latitude;
   coordinates.longitude = position.coords.longitude;
 }
@@ -43,7 +49,10 @@ function processForm(e) {
   const errors = validateData(data);
 
   if (errors.length !== 0) showErrors(errors)
-  else addPassenger(data);
+  else {
+    addPassenger(data);
+    document.querySelector("#info").innerHTML = `A passenger record for ${data.first_name} ${data.last_name} has been added.`;
+  }
 }
 
 function validateData(data) {

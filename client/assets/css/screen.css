@@ -4,6 +4,7 @@
     --drop-shadow: 0 0.1rem 0.1rem rgba(0, 0, 0, 0.4);
     --drop-shadow-color-images: rgba(136, 136, 136, 0.5);
     --text-shadow-color: rgba(0, 0, 0, 0.2);
+    --transition: 0.1s ease-in-out;
 }
 
 /*--------------------GENERAL--------------------*/
@@ -70,7 +71,7 @@ nav ul {
 }
 
 nav li {
-    transition: 0.3s ease-in-out;
+    transition: var(--transition);
     border-bottom: none;
     border-spacing: 0.5rem;
     position: relative;
@@ -85,7 +86,7 @@ nav li::after {
     content: "";
     display: block;
     border-bottom: 0.1rem solid var(--main-color);
-    transition: 0.2s ease-in-out;
+    transition: var(--transition);
 
     position: absolute;
     left: 0;
