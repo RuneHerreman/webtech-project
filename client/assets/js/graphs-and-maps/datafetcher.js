@@ -90,15 +90,16 @@ function getAgeClass(age) {
 }
 
 export function getEmbarkmationLocations() {
-  let result = [];
+  let result = new Set();
 
   TITANIC_DATA.forEach(passenger => {
     const lat = passenger.Latitude;
     const long = passenger.Longitude;
-    if (!result.includes([lat, long])) {
-      result.push([lat, long]);
-    }
+    result.add(`${lat},${long}`);
   });
 
-  return result;
+  const uniqueCoordinates = Array.from(result).map(s => s.split(',').map(Number));
+
+
+  return uniqueCoordinates;
 }

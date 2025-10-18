@@ -8,12 +8,13 @@ nav ul {
 }
 
 .wrapper{
-    margin: 0 auto;
+    margin: 0 auto 5rem auto;
     width: 80%;
 
     display: grid;
     grid-template-columns: repeat(2, 40rem);
-    grid-template-rows: repeat(3, 30rem);
+    grid-template-rows: repeat(2, 30rem);
+    justify-content: center;
     gap: 2rem;
 }
 
