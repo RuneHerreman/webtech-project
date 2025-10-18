@@ -13,7 +13,7 @@ function init() {
   if ("geolocation" in navigator) {
     navigator.geolocation.getCurrentPosition(getCoordinates);
   }
-  document.querySelector("form button[type='reset']").addEventListener("click", (e) => {
+  document.querySelector("form button[type='reset']").addEventListener("click", () => {
     document.querySelector("#info").innerHTML = "";
     document.querySelector("#errors ul").innerHTML = "";
   });

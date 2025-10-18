@@ -106,8 +106,5 @@ export function getEmbarkmationLocations() {
     result.add(`${lat},${long}`);
   });
 
-  const uniqueCoordinates = Array.from(result).map(s => s.split(',').map(Number));
-
-
-  return uniqueCoordinates;
+  return Array.from(result).map(s => s.split(',').map(Number));
 }
