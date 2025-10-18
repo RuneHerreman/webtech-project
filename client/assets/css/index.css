@@ -16,16 +16,20 @@ nav li::after {
 h1{
     width: 50%;
     margin: 0;
-    font-size: 4.5rem;
+    font-size: 4rem;
     font-weight: bold;
     color: white;
-    padding: 8rem 12rem 1rem;
+    padding: 8rem 12rem 2rem;
     text-shadow: 0 0 0.3rem var(--text-shadow-color);
-    line-height: 4.5rem;
+    line-height: 4rem;
+}
+
+h1::after {
+    content: none;
 }
 
 header p {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     color: white;
     padding: 0 12rem;
     text-shadow: 0 0 0.3rem var(--text-shadow-color);

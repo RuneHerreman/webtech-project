@@ -1,14 +1,9 @@
-#graphs-maps{
+#graphs-maps {
     display: grid;
     grid-template-columns: repeat(2, 40rem);
     grid-template-rows: repeat(2, 30rem);
     justify-content: center;
     gap: 2rem;
-}
-
-.wrapper{
-    margin: 0 auto 5rem auto;
-    width: 80%;
 }
 
 .container {
@@ -21,11 +16,4 @@
 .map {
     height: 100%;
     aspect-ratio: 4 / 3;
-}
-
-h1::after{
-    content: "";
-    display: block;
-    width: 50%;
-    border-bottom: 0.2rem solid #000;
 }

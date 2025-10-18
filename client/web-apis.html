@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web APIs | HOST</title>
+
+    <link rel="stylesheet" href="./assets/css/reset.css">
+    <link rel="stylesheet" href="./assets/css/screen.css">
+    <link rel="stylesheet" href="./assets/css/web-apis.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html"><img src="./assets/images/HOST_full_logo.png" alt="logo"></a>
+            <ul>
+                <li><a href="./graphs-and-maps.html">Graphs and maps</a></li>
+                <li><a href="./web-apis.html">Web APIs</a></li>
+                <li><a href="#">Canvas and SVG</a></li>
+                <li><a href="#">Websockets</a></li>
+                <li><a href="#">Express</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Web APIs</h1>
+        <section id="add-data">
+            <h2>Add passenger data to the dataset.</h2>
+            <form action="">
+                <fieldset>
+                    <legend>Passenger Information</legend>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="first-name">First name<span>*</span></label>
+                            <input type="text" id="first-name" name="first-name" required placeholder="Mattias">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="last-name">Last name<span>*</span></label>
+                            <input type="text" id="last-name" name="last-name" required placeholder="Dewael">
+                        </div>
+                    </div>
+                    <div class="form-row" >
+                        <div class="input-group">
+                            <label for="age">Age<span>*</span></label>
+                            <input type="number" id="age" name="age" required min="0" max="150" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="gender">Gender<span>*</span></label>
+                            <select id="gender" name="gender" required>
+                                <option value="" disabled selected>Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Ticket Information</legend>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="siblings-spouses">Number of siblings/spouses aboard<span>*</span></label>
+                            <input type="number" id="siblings-spouses" name="siblings-spouses" required min="0" max="10" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="parents-children">Number of parents/children aboard<span>*</span></label>
+                            <input type="number" id="parents-children" name="parents-children" required min="0" max="10" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="form-row" id="ticket-details">
+                        <div class="input-group">
+                            <label for="survived">Survived<span>*</span></label>
+                            <select id="survived" name="survived" required>
+                                <option value="" disabled selected>Select option</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="ticket-class">Ticket class<span>*</span></label>
+                            <select id="ticket-class" name="ticket-class" required>
+                                <option value="" disabled selected>Select class</option>
+                                <option value="1">1st class</option>
+                                <option value="2">2nd class</option>
+                                <option value="3">3rd class</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="fare">Fare<span>*</span></label>
+                            <input type="number" id="fare" name="fare" required min="0" step="0.01" placeholder="2.50">
+                        </div>
+                    </div>
+                    <span>*required</span>
+                </fieldset>
+
+                <button type="submit">Add Passenger</button>
+                <button type="reset">Clear Fields</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <img class="footer-logo" src="./assets/images/HOST_full_logo_white.png" alt="logo">
+        <section class="footer-links"></section>
+        <p>Dit is een fictieve website voor het OLOD Web Technology (TI2)</p>
+    </footer>
+</body>
+</html>

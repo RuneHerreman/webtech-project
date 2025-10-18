@@ -1,15 +1,21 @@
 :root{
-    --faded-color: #5581b6;
+    --main-color: hsl(208, 100%, 5%);
+    --faded-color: hsl(210, 37%, 68%);
     --drop-shadow: 0 0.1rem 0.1rem rgba(0, 0, 0, 0.4);
     --drop-shadow-color-images: rgba(136, 136, 136, 0.5);
     --text-shadow-color: rgba(0, 0, 0, 0.2);
 }
 
 /*--------------------GENERAL--------------------*/
-body {
-    font-family: Calibri, Helvetica, sans-serif;
+* {
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 1rem;
-    color: #000;
+    color: var(--main-color);
+}
+
+main {
+    margin: 0 auto 5rem auto;
+    width: 80%;
 }
 
 a {
@@ -25,10 +31,23 @@ img{
 h1{
     font-size: 2.5rem;
     font-weight: bold;
-    color: #000;
+    color: var(--main-color);
     margin-top: 5rem;
     width: fit-content;
     line-height: 4rem;
+}
+
+h1::after{
+    content: "";
+    display: block;
+    width: 50%;
+    border-bottom: 0.2rem solid var(--main-color);
+}
+
+h2{
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 3rem 0 2.5rem 0;
 }
 
 /*--------------------NAV-BAR--------------------*/
@@ -44,9 +63,9 @@ nav ul {
     gap: 1.25rem;
     align-items: center;
     height: 100%;
-    font-size: 1.2rem;
+    font-size: 1rem;
     font-weight: bold;
-    color: black;
+    color: var(--main-color);
     text-shadow: none;
 }
 
@@ -65,7 +84,7 @@ nav ul li a {
 nav li::after {
     content: "";
     display: block;
-    border-bottom: 0.1rem solid #000;
+    border-bottom: 0.1rem solid var(--main-color);
     transition: 0.2s ease-in-out;
 
     position: absolute;

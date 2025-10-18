@@ -1,0 +1,89 @@
+:root{
+    --input-border-color: #ccc;
+    --input-focus-border-color: #91a1b5;
+}
+
+form {
+    padding-left: 3rem;
+}
+
+form label {
+    margin-bottom: 0.3rem;
+    font-weight: bold;
+}
+
+input {
+    padding: 0.5rem;
+    border: 0.1rem solid var(--input-border-color);
+    border-radius: 0.3rem;
+    font-size: 0.9rem;
+
+    transition: 0.1s ease-in-out;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--input-focus-border-color);
+    box-shadow: 0 0 0.5rem rgba(85, 129, 182, 0.3);
+}
+
+.form-row{
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.input-group{
+    display: flex;
+    flex-direction: column;
+    width: 20rem;
+}
+
+form select {
+    padding: 0.5rem;
+    border: 0.1rem solid var(--input-border-color);
+    border-radius: 0.3rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+legend {
+    font-size: 1.2rem;
+    margin: 0 0 1.2rem;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+fieldset {
+    margin-bottom: 2rem;
+}
+
+form button {
+font-family: inherit;
+    padding: 0.5rem 1rem;
+    background-color: var(--main-color);
+    border: 0.1rem solid var(--main-color);
+    color: #fff;
+    border-radius: 0.3rem;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+
+    transition: 0.1s ease-in-out;
+
+}
+
+form button[type="reset"] {
+    color: var(--main-color);
+    border-color: var(--input-border-color);
+    background-color: white;
+}
+
+form button:hover {
+    box-shadow: 0 0 0.5rem rgba(60, 90, 128, 0.2);
+}
+
+form span {
+    color: red;
+    font-size: 75%;
+}
