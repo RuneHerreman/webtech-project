@@ -58,6 +58,14 @@ export function getSurvivorCountByClass() {
 
 }
 
+export function addPassenger(passenger) {
+  TITANIC_DATA.push(passenger);
+}
+
+export function getPassengerCount() {
+  return TITANIC_DATA.length;
+}
+
 export function getSurvivorPercentageByAge() {
   let result = {};
 

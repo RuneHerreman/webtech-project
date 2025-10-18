@@ -1,11 +1,31 @@
+import * as Datafetcher from "../graphs-and-maps/datafetcher.js";
+
+let locationPermission = false;
+
+const coordinates = {
+  latitude: null,
+  longitude: null
+}
+
+
 function init() {
+  if ("geolocation" in navigator) {
+    navigator.geolocation.getCurrentPosition(getCoordinates);
+  }
   document.querySelector("form").addEventListener("submit", processForm)
+}
+
+function getCoordinates(position){
+  locationPermission = true;
+  coordinates.latitude = position.coords.latitude;
+  coordinates.longitude = position.coords.longitude;
 }
 
 function processForm(e) {
   e.preventDefault();
-  const $form = e.target;
+  if (!locationPermission) return
 
+  const $form = e.target;
   const data = {
     first_name: $form.querySelector("#first-name").value.trim(),
     last_name: $form.querySelector("#last-name").value.trim(),
@@ -16,11 +36,12 @@ function processForm(e) {
     survived: parseInt($form.querySelector("#survived").value),
     ticket_class: parseInt($form.querySelector("#ticket-class").value),
     fare: parseInt($form.querySelector("#fare").value),
-    port_of_embarkation: $form.querySelector("#port-of-embarkation").value
+    port_of_embarkation: $form.querySelector("#port-of-embarkation").value,
+    latitude: coordinates.latitude,
+    longitude: coordinates.longitude
   };
-
   const errors = validateData(data);
-  console.log(errors);
+
   if (errors.length !== 0) showErrors(errors)
   else addPassenger(data);
 }
@@ -44,7 +65,7 @@ function showErrors(errors) {
   const $form = document.querySelector("form");
   const $errorContainer = $form.querySelector("#errors ul");
   $errorContainer.innerHTML = "";
-  console.log(errors)
+
   for (const error of errors) {
     const $li = `<li>${error}</li>`;
     $errorContainer.innerHTML += $li;
@@ -52,7 +73,23 @@ function showErrors(errors) {
 }
 
 function addPassenger(data) {
-  console.log("Passenger added:", data);
+  const passengerID = Datafetcher.getPassengerCount() + 1;
+  Datafetcher.addPassenger({
+    PassengerId: passengerID,
+    Survived: data.survived,
+    Pclass: data.ticket_class,
+    Name: data.first_name + " " + data.last_name,
+    Sex: data.gender,
+    Age: data.age,
+    SibSp: data.siblings_spouses,
+    Parch: data.parents_children,
+    Ticket: "",
+    Fare: data.fare,
+    Cabin: "",
+    Embarked: data.port_of_embarkation,
+    Latitude: data.latitude,
+    Longitude: data.Longitude
+  });
 }
 
 
