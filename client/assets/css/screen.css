@@ -12,6 +12,7 @@
     font-family: Arial, Helvetica, sans-serif;
     font-size: 1rem;
     color: var(--main-color);
+    box-sizing: border-box;
 }
 
 body {
@@ -19,6 +20,7 @@ body {
 }
 
 main {
+    min-height: 80vh;
     margin: 0 auto 5rem auto;
     width: 80%;
 }
@@ -57,7 +59,8 @@ h2{
 
 /*--------------------NAV-BAR--------------------*/
 nav {
-    height: 3.5rem;
+    margin-top: 1rem;
+    height: 4.5rem;
     padding: 0.75rem 5rem;
     display: flex;
     justify-content: space-between;

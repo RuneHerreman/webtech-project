@@ -1,42 +1,28 @@
 /*--------------------BANNER--------------------*/
-header {
-    height: 70vh;
-    background: url("../images/HOCA_Lab.jpg") no-repeat center;
-    background-size: cover;
-}
-
-nav li::after {
-    border-bottom-color: white;
-}
-
 .read-more{
     text-decoration: underline;
 }
 
 h1{
-    width: 50%;
-    margin: 0;
-    font-size: 4rem;
-    font-weight: bold;
-    color: white;
-    padding: 8rem 12rem 2rem;
-    text-shadow: 0 0 0.3rem var(--text-shadow-color);
-    line-height: 4rem;
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--main-color);
+    line-height: 3rem;
+
+    margin-bottom: 1rem;
 }
 
 h1::after {
     content: none;
 }
 
-header p {
-    font-size: 1.2rem;
-    color: white;
-    padding: 0 12rem;
-    text-shadow: 0 0 0.3rem var(--text-shadow-color);
-    margin-bottom: 0.25rem;
+#intro{
+    height: 25rem;
+    background: url("../images/grote_nerd.png") no-repeat top right;
+    background-size: contain;
 }
 
-nav li{
-    color: white;
-    text-shadow: 0 0 0.3rem var(--text-shadow-color);
+#intro p {
+    color: var(--main-color);
+    margin-bottom: 0.25rem;
 }
