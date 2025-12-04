@@ -10,6 +10,22 @@
     --transition: 0.15s ease-in-out;
 }
 
+
+@keyframes button-jump {
+    0%, 100% {
+        transform: translateY(0) scaleX(1) scaleY(1);
+    }
+    25% {
+        transform: translateY(0) scaleX(0.9) scaleY(1.1);
+    }
+    50% {
+        transform: translateY(-25%) scaleX(0.95) scaleY(1.05);
+    }
+    75% {
+        transform: translateY(0) scaleX(1.05) scaleY(0.9);
+    }
+}
+
 /*--------------------GENERAL--------------------*/
 * {
     font-family: "open sans", Helvetica, sans-serif;
@@ -57,7 +73,7 @@ h1::after{
 }
 
 h2{
-    font-size: 1.5rem;
+    font-size: 2.1rem;
     font-weight: bold;
     margin: 3rem 0 1.5rem 0;
 }
@@ -155,3 +171,6 @@ footer p {
     text-align: center;
 }
 
+.button-clicked-animation {
+    animation: button-jump .5s ease-in-out;
+}
