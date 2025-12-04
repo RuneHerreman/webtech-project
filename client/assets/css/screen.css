@@ -1,5 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
 :root{
     --main-color: hsl(208, 100%, 5%);
+    --secondary-color: hsl(208, 11%, 23%);
     --faded-color: hsl(210, 37%, 68%);
     --drop-shadow: 0 0.1rem 0.1rem rgba(0, 0, 0, 0.4);
     --drop-shadow-color-images: rgba(136, 136, 136, 0.5);
@@ -9,20 +12,20 @@
 
 /*--------------------GENERAL--------------------*/
 * {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "open sans", Helvetica, sans-serif;
     font-size: 1rem;
     color: var(--main-color);
     box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "open sans", Helvetica, sans-serif;
 }
 
 main {
     min-height: 80vh;
     margin: 0 auto 5rem auto;
-    width: 80%;
+    width: 70%;
 }
 
 a {
@@ -47,14 +50,14 @@ h1{
 h1::after{
     content: "";
     display: block;
-    width: 50%;
+    width: 5rem;
     border-bottom: 0.2rem solid var(--main-color);
 }
 
 h2{
     font-size: 1.5rem;
     font-weight: bold;
-    margin: 3rem 0 2.5rem 0;
+    margin: 3rem 0 1.5rem 0;
 }
 
 /*--------------------NAV-BAR--------------------*/

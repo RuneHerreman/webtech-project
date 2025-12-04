@@ -1,7 +1,7 @@
 #graphs-maps {
     display: grid;
-    grid-template-columns: repeat(2, 40rem);
-    grid-template-rows: repeat(2, 30rem);
+    grid-template-columns: repeat(2, 35rem);
+    grid-template-rows: repeat(2, 25rem);
     justify-content: center;
     gap: 2rem;
 }
