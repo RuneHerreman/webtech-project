@@ -36,7 +36,7 @@ h1::after {
 }
 
 #intro{
-    animation: header-fade-in .5s;
+    animation: header-fade-in .75s;
     height: 25rem;
     background: url("../images/grote_nerd_hero.png") no-repeat top right;
     background-size: contain;
