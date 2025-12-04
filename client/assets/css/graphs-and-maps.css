@@ -1,9 +1,9 @@
 #graphs-maps {
     display: grid;
-    grid-template-columns: repeat(2, 35rem);
+    grid-template-columns: repeat(auto-fill, 35rem);
     grid-template-rows: repeat(2, 25rem);
     justify-content: center;
-    gap: 2rem;
+    gap: 3rem;
 }
 
 .container {
@@ -13,6 +13,6 @@
 }
 
 .map {
-    height: 100%;
-    aspect-ratio: 4 / 3;
+    height: 80%;
+    aspect-ratio: 1.8;
 }

@@ -1,4 +1,15 @@
 /*--------------------BANNER--------------------*/
+@keyframes header-fade-in {
+    0%{
+        opacity: 0;
+        transform: translateY(2rem);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .read-more{
     text-decoration: underline;
     font-weight: 500;
@@ -25,6 +36,7 @@ h1::after {
 }
 
 #intro{
+    animation: header-fade-in .5s;
     height: 25rem;
     background: url("../images/grote_nerd_hero.png") no-repeat top right;
     background-size: contain;
@@ -91,7 +103,7 @@ h1::after {
 .read-more-button{
     font-family: inherit;
     padding: 0.5rem 1rem;
-    background-color: var(--main-color);
+    background-color: var(--secondary-color);
     border: 0.1rem solid var(--main-color);
     color: #fff;
     border-radius: 0.3rem;

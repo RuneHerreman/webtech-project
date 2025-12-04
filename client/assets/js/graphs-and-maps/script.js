@@ -1,6 +1,8 @@
 import * as Datafetcher from "./datafetcher.js"
 
 function init() {
+  Chart.defaults.font.family = 'Open Sans';
+  Chart.defaults.font.weight = 500;
   barChart();
   barChart2();
   lineChart();
@@ -22,11 +24,12 @@ function barChart() {
       ]
     },
     options: {
+      aspectRatio: 1.7,
       plugins: {
         title: {
           display: true,
           text: "Titanic Survival Rate by Embarkation Point",
-          font: {size: 24}
+          font: {size: 24, weight: 650}
         },
         legend: {
           display: false
@@ -37,14 +40,14 @@ function barChart() {
           title: {
             display: true,
             text: "Embarkation Point",
-            font: {weight: 'bold', size: 18}
+            font: {size: 18}
           }
         },
         y: {
           title: {
             display: true,
             text: "Survival Rate (%)",
-            font: {weight: 'bold', size: 18}
+            font: {size: 18}
           },
           ticks: {
             callback: function(value) {
@@ -75,11 +78,12 @@ function barChart2() {
       ]
     },
     options: {
+      aspectRatio: 1.7,
       plugins: {
         title: {
           display: true,
           text: "Average Fare per Class",
-          font: {size: 24}
+          font: {size: 24, weight: 650}
         },
         legend: {
           display: false
@@ -90,14 +94,14 @@ function barChart2() {
           title: {
             display: true,
             text: "Ticket Class",
-            font: {weight: 'bold', size: 18}
+            font: {size: 18}
           }
         },
         y: {
           title: {
             display: true,
             text: "Average Price",
-            font: {weight: 'bold', size: 18}
+            font: {size: 18}
           },
           max: 100
         }
@@ -126,11 +130,12 @@ function lineChart() {
       ]
     },
     options: {
+      aspectRatio: 1.7,
       plugins: {
         title: {
           display: true,
           text: "Survival Rate by Age Group",
-          font: {size: 24}
+          font: {size: 24, weight: 650}
         },
         legend: {
           display: false
@@ -141,14 +146,14 @@ function lineChart() {
           title: {
             display: true,
             text: "Age Group",
-            font: {weight: 'bold', size: 18}
+            font: {size: 18}
           }
         },
         y: {
           title: {
             display: true,
             text: "Survival Rate (%)",
-            font: {weight: 'bold', size: 18}
+            font: {size: 18}
           },
           ticks: {
             callback: function(value) {
@@ -165,7 +170,7 @@ function lineChart() {
 
 function embarkationPointMap() {
   const data = Datafetcher.getEmbarkmationLocations();
-  console.log(data);
+
   const map = L.map('titanic-map').setView([50.85045, 4.34878], 10);
   const icon = L.icon({
     iconUrl: 'assets/images/marker.png',
@@ -177,11 +182,16 @@ function embarkationPointMap() {
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
 
-  const markers = data.map(coordinate => L.marker(coordinate, { icon }));
-  const markersGroup = L.featureGroup(markers).addTo(map);
+  const markersGroup = L.featureGroup().addTo(map);
 
-  const bounds = markersGroup.getBounds();
-  map.fitBounds(bounds);
+  data.forEach(coordinate => {
+    L.marker(coordinate, { icon }).addTo(markersGroup);
+  });
+
+  if (data.length > 0) {
+    const bounds = markersGroup.getBounds();
+    map.fitBounds(bounds);
+  }
 }
 
 init();
