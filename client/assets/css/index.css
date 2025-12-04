@@ -36,6 +36,7 @@ h1::after {
     background: url("../images/grote_nerd_hero.png") no-repeat top right;
     background-size: contain;
     margin-bottom: 15rem;
+    width: 92%;
 }
 
 #intro p {
