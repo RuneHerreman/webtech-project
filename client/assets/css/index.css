@@ -10,6 +10,8 @@
     }
 }
 
+
+
 .read-more{
     text-decoration: underline;
     font-weight: 500;
@@ -32,7 +34,6 @@ h1::after {
 
 #intro{
     animation: header-fade-in .75s;
-    height: 25rem;
     background: url("../images/grote_nerd_hero.png") no-repeat top right;
     background-size: contain;
     margin-bottom: 15rem;
@@ -47,26 +48,45 @@ h1::after {
     margin-bottom: 0.25rem;
 }
 
+@media (max-width: 1250px) {
+    #intro {
+        background: none;
+    }
+    h1{
+        width: 90%;
+    }
+    #intro p {
+        width: 80%;
+    }
+}
 /*--------------------OUR-WORK--------------------*/
 
 .research-card:nth-of-type(even){
+    padding-left: 2rem;
     flex-direction: row-reverse;
     gap: 1rem;
 }
 
 .research-card {
+    justify-content: start;
     margin-bottom: 4rem;
     display: flex;
+    flex-wrap: wrap;
     gap: 2rem;
 }
 
 .research-card img {
-    max-width: 45%;
+    filter: contrast(90%) saturate(90%);
+
+    width: 35rem;
+    min-width: 35rem;
+    height: 100%;
     border-radius: 0.5rem;
-    aspect-ratio: 16/10;
+    flex-shrink: 0;
 }
 
 .research-card div {
+    flex: 1;
     display: block;
 }
 
@@ -78,7 +98,7 @@ h1::after {
 }
 
 .research-card div p:last-of-type {
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.5rem;
 }
 
 .article-quote{
