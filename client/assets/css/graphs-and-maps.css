@@ -1,6 +1,6 @@
 #graphs-maps {
     display: grid;
-    grid-template-columns: repeat(auto-fill, 35rem);
+    grid-template-columns: repeat(2, 35rem);
     grid-template-rows: repeat(2, 25rem);
     justify-content: center;
     gap: 3rem;
@@ -14,5 +14,5 @@
 
 .map {
     height: 80%;
-    aspect-ratio: 1.8;
+    aspect-ratio: 4/3;
 }
