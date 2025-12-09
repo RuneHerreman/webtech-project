@@ -1,9 +1,9 @@
 CREATE USER 'user' IDENTIFIED BY '1234';
-CREATE DATABASE titanic;
+CREATE DATABASE `titanic-db`;
 
-GRANT ALL PRIVILEGES ON titanic.* to 'user';
+GRANT ALL PRIVILEGES ON `titanic-db`.* to 'user';
 
-USE titanic;
+USE `titanic-db`;
 
 CREATE TABLE Passengers (
     PassengerId INT PRIMARY KEY,

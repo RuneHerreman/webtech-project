@@ -1,9 +1,34 @@
 import express from 'express';
+import cors from 'cors';
+import {CustomError} from "./logic/exceptions/errorhandling.js";
+import {Passenger} from "./logic/database/database-repository.js";
+import basicAuth from 'express-basic-auth';
+
 
 const PORT = 3000;
 
 const app = express();
+const adminUsers = {admin: "1234"}
 
 app.listen(PORT, () =>
   console.log(`H.O.S.T listening on ${PORT}`)
 );
+
+app.use(cors());
+app.use(express.json());
+app.use("/", express.static('public'));
+
+app.use((err, req, res, next) => {
+  if (err instanceof CustomError)
+    res.status(err.statusCode).send(err.message);
+  else {
+    console.error(err);
+    res.status(500).send("Server error");
+  }
+});
+
+app.get("/passengers", (req, res, next) => {
+  Passenger.getAllPassengers()
+    .then(results => res.json(results))
+    .catch(err => next(err));
+})
