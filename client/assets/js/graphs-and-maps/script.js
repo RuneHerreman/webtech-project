@@ -9,8 +9,10 @@ function init() {
   embarkationPointMap();
 }
 
-function barChart() {
-  const data = Datafetcher.getLikeliestSurvivor();
+async function barChart() {
+  const data = await fetch("http://localhost:3000/passengers/survivor")
+    .then(res => res.json());
+  console.log(data);
   const ctx = document.querySelector('#bar-chart').getContext('2d'); /* Get the canvas element and get its context */
   const configuration = {
     type: 'bar',
@@ -62,8 +64,9 @@ function barChart() {
   new Chart(ctx, configuration);
 }
 
-function barChart2() {
-  const data = Datafetcher.getAverageFarePerClass();
+async function barChart2() {
+  const data = await fetch("http://localhost:3000/passengers/fare")
+    .then(res => res.json());
   const ctx = document.querySelector('#bar-chart2').getContext('2d'); /* Get the canvas element and get its context */
   const configuration = {
     type: 'bar',
@@ -112,16 +115,18 @@ function barChart2() {
 }
 
 
-function lineChart() {
-  const data = Datafetcher.getSurvivorPercentageByAge();
+async function lineChart() {
+  const data = await fetch("http://localhost:3000/passengers/survivors")
+    .then(res => res.json());
+
   const ctx = document.querySelector('#line-chart').getContext('2d'); /* Get the canvas element and get its context */
   const configuration = {
     type: 'line',
     data: {
-      labels: Object.keys(data).sort(),
+      labels: data.map(r => r.age_class),
       datasets: [
         {
-          data: Object.values(data),
+          data: data.map(r => r.survival_percentage),
           borderColor: '#00549d',
           backgroundColor: '#00549d',
           fill: false,
@@ -168,8 +173,9 @@ function lineChart() {
   new Chart(ctx, configuration);
 }
 
-function embarkationPointMap() {
-  const data = Datafetcher.getEmbarkmationLocations();
+async function embarkationPointMap() {
+  const data = await fetch("http://localhost:3000/passengers/embarkment")
+    .then(res => res.json());
 
   const map = L.map('titanic-map').setView([50.85045, 4.34878], 10);
   const icon = L.icon({

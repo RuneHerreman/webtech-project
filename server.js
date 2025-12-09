@@ -31,4 +31,33 @@ app.get("/passengers", (req, res, next) => {
   Passenger.getAllPassengers()
     .then(results => res.json(results))
     .catch(err => next(err));
+});
+
+app.get("/passengers/embarkment", (req, res, next) => {
+  Passenger.getEmbarkmentLocations()
+    .then(results => res.json(results))
+    .catch(err => next(err));
+});
+
+app.get("/passengers/survivor", (req, res, next) => {
+  Passenger.getMostLikelySurvivor()
+    .then(results => res.json(results))
+    .catch(err => next(err));
+});
+
+app.get("/passengers/fare", (req, res, next) => {
+  Passenger.getAverageFarePerClass()
+    .then(results => res.json(results))
+    .catch(err => next(err));
+})
+
+app.get("/passengers/survivors", (req, res, next) => {
+  Passenger.getSurvivorPercentageByAge()
+    .then(results => res.json(results))
+    .catch(err => next(err));
+})
+
+app.post("/passenger", async (req, res, next) => {
+  Passenger.addPassenger(req.body)
+    .then();
 })

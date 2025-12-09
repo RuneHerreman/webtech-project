@@ -7,7 +7,7 @@ USE `titanic-db`;
 
 CREATE TABLE Passengers (
     PassengerId INT PRIMARY KEY,
-    Survived INT,
+    Survived BOOL,
     Pclass INT,
     Name VARCHAR(255),
     Sex VARCHAR(10),
