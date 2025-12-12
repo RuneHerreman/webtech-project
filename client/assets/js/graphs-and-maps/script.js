@@ -1,10 +1,21 @@
-function init() {
+async function init() {
   Chart.defaults.font.family = 'Open Sans';
   Chart.defaults.font.weight = 500;
   barChart();
   barChart2();
   lineChart();
   embarkationPointMap();
+
+  fetch("http://localhost:3000/passengers/count")
+    .then(res => {
+      if (!res.ok) {
+        document.querySelector("#api-error").classList.remove("hidden");
+      }
+    })
+    .catch(err => {
+      console.error("Network error:", err);
+      document.querySelector("#api-error").classList.remove("hidden");
+    })
 }
 
 async function barChart() {

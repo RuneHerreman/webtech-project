@@ -1,9 +1,19 @@
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
 #graphs-maps {
     display: grid;
     grid-template-columns: repeat(2, 35rem);
     grid-template-rows: repeat(2, 25rem);
     justify-content: center;
     gap: 3rem;
+    white-space: wrap;
 }
 
 .container {
@@ -15,4 +25,30 @@
 .map {
     height: 80%;
     aspect-ratio: 4/3;
+}
+
+#api-error{
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    gap: 1.5rem;
+
+
+    width: 50%;
+    padding: 2.5rem 0;
+    margin: 5rem auto;
+    color: red;
+    text-align: center;
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+#api-error p{
+    animation: blink 1.5s ease-out infinite;
+}
+
+#error-image {
+    width: 65%;
+    height: 20rem;
 }
