@@ -2,8 +2,6 @@ import {executeWithoutResult, executeWithResult} from "./data/connection.js";
 import {EMBARK_CODE_MAP, getSurvivalPercentages} from "./utils.js";
 
 const GETALLPASSENGERSQUERY = "SELECT * FROM Passengers";
-
-
 const GETEMBARKMENTLOCATIONSQUERY = "SELECT DISTINCT Latitude as 'lat', Longitude as 'lng' FROM Passengers WHERE Latitude IS NOT NULL AND Longitude IS NOT NULL;";
 const GETSURVIVORPERCENTAGEBYAGE = "SELECT\n" +
   "  CASE\n" +
@@ -38,7 +36,7 @@ const GETAVERAGEFAREPERCLASSQUERY = "SELECT\n" +
   "FROM Passengers\n" +
   "GROUP BY Pclass\n" +
   "ORDER BY Pclass;\n";
-const ADDPASSENGERQUERY = "INSERT INTO Passengers (Survived, Pclass, Name, Sex, Age, SibSp, Parch, Ticket, Fare, Cabin, Embarked, Latitude, Longitude) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+const ADDPASSENGERQUERY = "INSERT INTO Passengers (PassengerId, Survived, Pclass, Name, Sex, Age, SibSp, Parch, Ticket, Fare, Cabin, Embarked, Latitude, Longitude) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
 
 export async function getAllPassengers() {
   return await executeWithResult(GETALLPASSENGERSQUERY);
@@ -85,5 +83,20 @@ export async function getAverageFarePerClass(){
 }
 
 export async function addPassenger(body) {
-  await executeWithoutResult(ADDPASSENGERQUERY, body);
+    await executeWithoutResult(ADDPASSENGERQUERY,
+      body.PassengerId,
+      body.Survived,
+      body.Pclass,
+      body.Name,
+      body.Sex,
+      body.Age,
+      body.SibSp,
+      body.Parch,
+      body.Ticket,
+      body.Fare,
+      body.Cabin,
+      body.Embarked,
+      body.Latitude,
+      body.Longitude
+    );
 }

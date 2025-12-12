@@ -49,15 +49,22 @@ app.get("/passengers/fare", (req, res, next) => {
   Passenger.getAverageFarePerClass()
     .then(results => res.json(results))
     .catch(err => next(err));
-})
+});
 
 app.get("/passengers/survivors", (req, res, next) => {
   Passenger.getSurvivorPercentageByAge()
     .then(results => res.json(results))
     .catch(err => next(err));
+});
+
+app.get("/passengers/count", (req, res, next) => {
+  Passenger.getPassengerCount()
+    .then(results => res.json(results))
+    .catch(err => next(err));
 })
 
-app.post("/passenger", async (req, res, next) => {
+app.post("/passenger",basicAuth({users: adminUsers}), async (req, res, next) => {
   Passenger.addPassenger(req.body)
-    .then();
-})
+    .then(res.status(201).send("Passenger added succcessfully"))
+    .catch(err => next(err));
+});

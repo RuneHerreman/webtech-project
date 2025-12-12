@@ -1,5 +1,3 @@
-import * as Datafetcher from "./datafetcher.js"
-
 function init() {
   Chart.defaults.font.family = 'Open Sans';
   Chart.defaults.font.weight = 500;

@@ -1,4 +1,3 @@
-import * as Datafetcher from "../graphs-and-maps/datafetcher.js";
 
 let locationPermission = false;
 
@@ -81,23 +80,33 @@ function showErrors(errors) {
   }
 }
 
-function addPassenger(data) {
-  const passengerID = Datafetcher.getPassengerCount() + 1;
-  Datafetcher.addPassenger({
-    PassengerId: passengerID,
-    Survived: data.survived,
-    Pclass: data.ticket_class,
-    Name: data.first_name + " " + data.last_name,
-    Sex: data.gender,
-    Age: data.age,
-    SibSp: data.siblings_spouses,
-    Parch: data.parents_children,
-    Ticket: "",
-    Fare: data.fare,
-    Cabin: "",
-    Embarked: data.port_of_embarkation,
-    Latitude: data.latitude,
-    Longitude: data.Longitude
+async function addPassenger(data) {
+  const passengerCount = await fetch("http://localhost:3000/passengers/count")
+    .then(res => res.json());
+  const passengerID = passengerCount[0]["count(*)"] + 1;
+  console.log(passengerID);
+  await fetch("http://localhost:3000/passenger", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Basic " + btoa("admin:1234")
+    },
+    body: JSON.stringify({
+      PassengerId: passengerID,
+      Survived: data.survived,
+      Pclass: data.ticket_class,
+      Name: data.first_name + " " + data.last_name,
+      Sex: data.gender,
+      Age: data.age,
+      SibSp: data.siblings_spouses,
+      Parch: data.parents_children,
+      Ticket: "",
+      Fare: data.fare,
+      Cabin: "",
+      Embarked: data.port_of_embarkation,
+      Latitude: data.latitude,
+      Longitude: data.Longitude
+    })
   });
 }
 
