@@ -1,9 +1,12 @@
 import express from 'express';
+import {WebSocketServer} from "ws";
 import cors from 'cors';
 import {CustomError} from "./logic/exceptions/errorhandling.js";
 import {Passenger} from "./logic/database/database-repository.js";
 import basicAuth from 'express-basic-auth';
 
+let conn;
+const wss = new WebSocketServer({ port: 8080 });
 
 const PORT = 3000;
 
@@ -58,13 +61,26 @@ app.get("/passengers/survivors", (req, res, next) => {
 });
 
 app.get("/passengers/count", (req, res, next) => {
-  Passenger.getPassengerCount()
+  Passenger.getPassengerCount(req.query)
     .then(results => res.json(results))
     .catch(err => next(err));
 })
 
 app.post("/passenger",basicAuth({users: adminUsers}), async (req, res, next) => {
   Passenger.addPassenger(req.body)
-    .then(res.status(201).send("Passenger added succcessfully"))
+    .then(() => res.status(201).send("Passenger added successfully"))
     .catch(err => next(err));
+});
+
+wss.on("connection", (ws) => {
+  console.log("Client connected");
+
+  ws.on('message', function(message) {
+    const data = JSON.parse(message);
+    console.log("Received:", data);
+
+    if (data.type === "update") {
+      ws.send(JSON.stringify({ type: "reload" }));
+    }
+  });
 });

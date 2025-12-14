@@ -6,6 +6,19 @@ const coordinates = {
   longitude: null
 }
 
+const webSocket = new WebSocket("ws://localhost:8080");
+
+webSocket.onopen = function() {
+  console.log("WebSocket connected");
+};
+
+webSocket.onmessage = function(event) {
+  const data = JSON.parse(event.data);
+
+  if (data.type === "reload") {
+    interactiveChart();
+  }
+};
 
 function init() {
   document.querySelector("form button[type='submit']").disabled = true;
@@ -17,6 +30,19 @@ function init() {
     document.querySelector("#errors ul").innerHTML = "";
   });
   document.querySelector("form").addEventListener("submit", processForm)
+
+  fetch("http://localhost:3000/passengers/count")
+    .then(res => {
+      if (!res.ok) {
+        document.querySelector("#api-error").classList.remove("hidden");
+      }
+    })
+    .catch(err => {
+      console.error("Network error:", err);
+      document.querySelector("#api-error").classList.remove("hidden");
+    })
+
+  interactiveChart();
 }
 
 function getCoordinates(position){
@@ -26,7 +52,7 @@ function getCoordinates(position){
   coordinates.longitude = position.coords.longitude;
 }
 
-function processForm(e) {
+async function processForm(e) {
   e.preventDefault();
   if (!locationPermission) return
 
@@ -49,8 +75,9 @@ function processForm(e) {
 
   if (errors.length !== 0) showErrors(errors)
   else {
-    addPassenger(data);
+    await addPassenger(data);
     document.querySelector("#info").innerHTML = `A passenger record for ${data.first_name} ${data.last_name} has been added.`;
+    webSocket.send(JSON.stringify({ type: "update" }));
   }
 }
 
@@ -84,6 +111,7 @@ async function addPassenger(data) {
   const passengerCount = await fetch("http://localhost:3000/passengers/count")
     .then(res => res.json());
   const passengerID = passengerCount[0]["count(*)"] + 1;
+  console.log(passengerCount)
   console.log(passengerID);
   await fetch("http://localhost:3000/passenger", {
     method: "POST",
@@ -108,6 +136,63 @@ async function addPassenger(data) {
       Longitude: data.Longitude
     })
   });
+}
+
+
+let chart = null;
+async function interactiveChart(){
+  const data = await fetch("http://localhost:3000/passengers/count?age=true")
+    .then(res => res.json());
+
+  if (chart) chart.destroy();
+
+  const ctx = document.querySelector('#interactive-graph1').getContext('2d'); /* Get the canvas element and get its context */
+  const configuration = {
+    type: 'line',
+    data: {
+      labels: data.map(r => r.age_class),
+      datasets: [
+        {
+          data: data.map(r => r.passenger_count),
+          borderColor: '#00549d',
+          borderWidth: 2,
+          backgroundColor: 'rgba(0,95,179,0.15)',
+          fill: true,
+          tension: 0.1
+        }
+      ]
+    },
+    options: {
+      aspectRatio: 1.7,
+      plugins: {
+        title: {
+          display: true,
+          text: "Passenger count per age group",
+          font: {size: 20, weight: 500}
+        },
+        legend: {
+          display: false
+        },
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: "Age Group",
+            font: {size: 18}
+          }
+        },
+        y: {
+          title: {
+            display: true,
+            text: "Count",
+            font: {size: 18}
+          },
+        }
+      }
+    }
+  }
+  chart = new Chart(ctx, configuration);
 }
 
 

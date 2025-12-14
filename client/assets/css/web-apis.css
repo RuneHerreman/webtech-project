@@ -1,14 +1,41 @@
+
+
 :root{
     --input-border-color: #ccc;
     --input-focus-border-color: #91a1b5;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+}
+
+@media (max-width: 1250px) {
+    main {
+        display: block;
+    }
+
+    .container{
+        margin-top: 4rem;
+    }
+}
+
+.container{
+    width: 35rem;
 }
 
 form {
     padding-left: 3rem;
 }
 
+h1 {
+    grid-column: 1 / -1;
+}
+
 h2 {
     font-size: 1.5rem;
+    margin-bottom: 2rem;
 }
 
 form label {

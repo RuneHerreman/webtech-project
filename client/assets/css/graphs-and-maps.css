@@ -12,8 +12,9 @@
     grid-template-columns: repeat(2, 35rem);
     grid-template-rows: repeat(2, 25rem);
     justify-content: center;
-    gap: 3rem;
+    gap: 5rem;
     white-space: wrap;
+    margin-top: 1rem;
 }
 
 .container {

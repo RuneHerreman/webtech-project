@@ -40,7 +40,7 @@ async function barChart() {
         title: {
           display: true,
           text: "Titanic Survival Rate by Embarkation Point",
-          font: {size: 24, weight: 650}
+          font: {size: 20, weight: 650}
         },
         legend: {
           display: false
@@ -95,7 +95,7 @@ async function barChart2() {
         title: {
           display: true,
           text: "Average Fare per Class",
-          font: {size: 24, weight: 650}
+          font: {size: 20, weight: 650}
         },
         legend: {
           display: false
@@ -149,7 +149,7 @@ async function lineChart() {
         title: {
           display: true,
           text: "Survival Rate by Age Group",
-          font: {size: 24, weight: 650}
+          font: {size: 20, weight: 650}
         },
         legend: {
           display: false
