@@ -30,11 +30,17 @@ async function barChart() {
       datasets: [
         {
           data: data,
-          backgroundColor: '#00549d'
+          backgroundColor: "rgba(0, 84, 157, 0.85)",
+          borderColor: "#00549d",
+          borderWidth: 1,
+          borderRadius: 6,
+          hoverBackgroundColor: "rgba(0, 84, 157, 1)",
+          hoverBorderColor: "#003865"
         }
       ]
     },
     options: {
+      responsive: true,
       aspectRatio: 1.7,
       plugins: {
         title: {
@@ -44,6 +50,11 @@ async function barChart() {
         },
         legend: {
           display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `Survival rate: ${ctx.formattedValue}%`
+          }
         }
       },
       scales: {
@@ -51,21 +62,27 @@ async function barChart() {
           title: {
             display: true,
             text: "Embarkation Point",
-            font: {size: 18}
+            font: {size: 16}
+          },
+          grid: {
+            display: false
           }
         },
         y: {
           title: {
             display: true,
             text: "Survival Rate (%)",
-            font: {size: 18}
+            font: {size: 16}
           },
+          beginAtZero: true,
+          max: 100,
           ticks: {
-            callback: function(value) {
-              return value + '%';
-            }
+            stepSize: 10,
+            callback: (value) => value + "%"
           },
-          max: 100
+          grid: {
+            color: "rgba(0,0,0,0.05)"
+          }
         }
       }
     }
@@ -84,12 +101,17 @@ async function barChart2() {
       datasets: [
         {
           data: data,
-          backgroundColor: '#00549d',
-          borderColor: '#00549d',
+          backgroundColor: "rgba(0, 84, 157, 0.85)",
+          borderColor: "#00549d",
+          borderWidth: 1,
+          borderRadius: 6,
+          hoverBackgroundColor: "rgba(0, 84, 157, 1)",
+          hoverBorderColor: "#003865"
         }
       ]
     },
     options: {
+      responsive: true,
       aspectRatio: 1.7,
       plugins: {
         title: {
@@ -99,14 +121,25 @@ async function barChart2() {
         },
         legend: {
           display: false
-        }
+        },
+        tooltip: {
+          enabled: true,
+          callbacks: {
+            label: (ctx) =>
+              `Average price: £ ${ctx.formattedValue}`
+          }
+        },
       },
+
       scales: {
         x: {
           title: {
             display: true,
             text: "Ticket Class",
             font: {size: 18}
+          },
+          grid: {
+            display: false
           }
         },
         y: {
@@ -115,7 +148,10 @@ async function barChart2() {
             text: "Average Price",
             font: {size: 18}
           },
-          max: 100
+          max: 100,
+          grid: {
+            color: "rgba(0,0,0,0.05)"
+          }
         }
       }
     }
@@ -136,23 +172,34 @@ async function lineChart() {
       datasets: [
         {
           data: data.map(r => r.survival_percentage),
-          borderColor: '#00549d',
-          backgroundColor: '#00549d',
-          fill: false,
-          tension: 0.1
+          borderColor: "#00549d",
+          backgroundColor: "rgba(0, 84, 158, 0.12)",
+          fill: true,
+          tension: 0.3,
+          pointRadius: 4,
+          pointHoverRadius: 5,
+          pointBackgroundColor: "#00549d",
+          pointBorderColor: "#ffffff",
+          pointBorderWidth: 1.5
         }
       ]
     },
     options: {
+      responsive: true,
       aspectRatio: 1.7,
       plugins: {
         title: {
           display: true,
           text: "Survival Rate by Age Group",
-          font: {size: 20, weight: 650}
+          font: { size: 20, weight: "600" }
         },
         legend: {
           display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `Survival rate: ${ctx.formattedValue}%`
+          }
         }
       },
       scales: {
@@ -160,21 +207,27 @@ async function lineChart() {
           title: {
             display: true,
             text: "Age Group",
-            font: {size: 18}
+            font: { size: 16 }
+          },
+          grid: {
+            display: false
           }
         },
         y: {
           title: {
             display: true,
             text: "Survival Rate (%)",
-            font: {size: 18}
+            font: { size: 16 }
           },
+          beginAtZero: true,
+          max: 100,
           ticks: {
-            callback: function(value) {
-              return value + '%';
-            }
+            stepSize: 10,
+            callback: (value) => value + "%"
           },
-          max: 100
+          grid: {
+            color: "rgba(0,0,0,0.05)"
+          }
         }
       }
     }

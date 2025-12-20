@@ -77,6 +77,16 @@ form select {
     border-radius: 0.3rem;
     font-size: 0.9rem;
     cursor: pointer;
+    background-color: #fff;
+    color: #333;
+}
+
+form select option[disabled][selected] {
+    color: #999;
+}
+
+form select:valid {
+    color: #333;
 }
 
 legend {

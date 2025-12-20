@@ -154,15 +154,21 @@ async function interactiveChart(){
       datasets: [
         {
           data: data.map(r => r.passenger_count),
-          borderColor: '#00549d',
+          borderColor: "#00549d",
           borderWidth: 2,
-          backgroundColor: 'rgba(0,95,179,0.15)',
+          backgroundColor: "rgba(0, 95, 179, 0.15)",
           fill: true,
-          tension: 0.1
+          tension: 0.3,
+          pointRadius: 4,
+          pointHoverRadius: 5,
+          pointBackgroundColor: "#00549d",
+          pointBorderColor: "#ffffff",
+          pointBorderWidth: 1.5
         }
       ]
     },
     options: {
+      responsive: true,
       aspectRatio: 1.7,
       plugins: {
         title: {
@@ -173,21 +179,33 @@ async function interactiveChart(){
         legend: {
           display: false
         },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `Passengers: ${ctx.formattedValue}`
+          }
+        }
       },
       scales: {
         x: {
           title: {
             display: true,
             text: "Age Group",
-            font: {size: 18}
+            font: { size: 18 }
+          },
+          grid: {
+            display: false
           }
         },
         y: {
           title: {
             display: true,
             text: "Count",
-            font: {size: 18}
+            font: { size: 18 }
           },
+          beginAtZero: true,
+          grid: {
+            color: "rgba(0,0,0,0.05)"
+          }
         }
       }
     }

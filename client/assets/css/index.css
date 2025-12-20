@@ -95,6 +95,8 @@ h1::after {
     width: 75%;
     line-height: 1.5rem;
     margin-bottom: 0.75rem;
+    font-weight: 350;
+
 }
 
 .research-card div p:last-of-type {
@@ -128,11 +130,29 @@ h1::after {
 h3 {
     margin-bottom: 0.5rem;
 }
-div p.byline, div p.byline span {
+div p.byline, div p.byline span, #about p.byline {
     color: dimgrey;
     font-size: .8rem;
 }
 
 div p.byline span {
     font-weight: 600;
+}
+
+#about p.byline {
+    color: #972424;
+    font-weight: bold;
+    animation: blink 1s infinite;
+}
+
+#about span {
+    font-weight: 500;
+}
+
+#about p {
+    width: 70%;
+    line-height: 150%;
+    font-weight: 350;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
 }
