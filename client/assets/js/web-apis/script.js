@@ -113,6 +113,7 @@ async function addPassenger(data) {
   const passengerID = passengerCount[0]["count(*)"] + 1;
   console.log(passengerCount)
   console.log(passengerID);
+
   await fetch("http://localhost:3000/passenger", {
     method: "POST",
     headers: {
@@ -133,7 +134,7 @@ async function addPassenger(data) {
       Cabin: "",
       Embarked: data.port_of_embarkation,
       Latitude: data.latitude,
-      Longitude: data.Longitude
+      Longitude: data.longitude
     })
   });
 }

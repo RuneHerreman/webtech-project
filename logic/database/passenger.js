@@ -103,6 +103,7 @@ export async function getAverageFarePerClass(){
 }
 
 export async function addPassenger(body) {
+  console.log(body.Latitude, body.Longitude);
     await executeWithoutResult(ADDPASSENGERQUERY,
       body.PassengerId,
       body.Survived,
